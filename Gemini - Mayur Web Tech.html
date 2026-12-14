@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Affluent Lifestyle Properties (ALP) — Premium Real Estate Solutions</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#081529',
+              900: '#0b1c36',
+              850: '#0d1f3c',
+              800: '#122747',
+              700: '#1b355c',
+            },
+            surface: '#f5f7fa',
+          },
+          maxWidth: {
+            site: '1180px',
+          },
+          boxShadow: {
+            card: '0 2px 12px rgba(11, 28, 54, 0.05)',
+            'card-hover': '0 14px 30px rgba(11, 28, 54, 0.11)',
+            partner: '0 4px 18px rgba(11, 28, 54, 0.05)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base typography & smooth rendering */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0b1c36;
+      background-color: #ffffff;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       SIGNATURE NOTCHED RIBBON HERO BUTTONS (Exact Match)
+       ========================================================= */
+    .ribbon-btn-solid {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 152px;
+      height: 40px;
+      padding: 0 28px;
+      background-color: #0b1c36;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      clip-path: polygon(0% 0%, 100% 0%, 93.5% 50%, 100% 100%, 0% 100%, 6.5% 50%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, filter 0.25s ease;
+      cursor: pointer;
+    }
+
+    .ribbon-btn-solid:hover {
+      background-color: #163059;
+      transform: translateY(-2px);
+      filter: drop-shadow(0 6px 14px rgba(11, 28, 54, 0.28));
+    }
+
+    .ribbon-btn-outline-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 152px;
+      height: 40px;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .ribbon-btn-outline-wrap:hover {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 6px 14px rgba(11, 28, 54, 0.14));
+    }
+
+    .ribbon-btn-outline-wrap svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .ribbon-btn-outline-wrap:hover svg polygon {
+      fill: rgba(11, 28, 54, 0.06);
+    }
+
+    .ribbon-btn-outline-text {
+      position: relative;
+      z-index: 2;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0b1c36;
+      letter-spacing: 0.01em;
+      padding: 0 28px;
+    }
+
+    /* =========================================================
+       SCROLL-TRIGGERED FADE & STAGGER ANIMATIONS
+       ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.92) translateY(14px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible,
+    .reveal-left.is-visible,
+    .reveal-right.is-visible,
+    .reveal-scale.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Hero Immediate Staggered Entrance */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-anim-1 {
+      animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+    .hero-anim-2 {
+      animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+    }
+    .hero-anim-3 {
+      animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+    }
+
+    /* Subtle Hero Slide Fade Transition */
+    .hero-bg-layer {
+      transition: opacity 0.65s ease, transform 6s ease-out;
+    }
+
+    /* Accordion Smooth Height Transition */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-item.open .accordion-body {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-icon {
+      transition: transform 0.28s ease, background-color 0.25s ease;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+      background-color: #1c3a68;
+    }
+
+    /* Partner Developers Subtle Infinite Track */
+    @keyframes partnerMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .partner-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: partnerMarquee 36s linear infinite;
+    }
+    .partner-marquee-wrapper:hover .partner-marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f4f8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b8c4d4;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0b1c36;
+    }
+
+    /* Modal transition */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.active .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body class="bg-white text-navy-900 selection:bg-navy-900 selection:text-white">
+
+  <!-- =====================================================================
+       1. TOP UTILITY BAR (Exact dark navy strip: 34px height)
+       ===================================================================== -->
+  <div class="bg-navy-900 text-white text-[11px] leading-none border-b border-white/10">
+    <div class="max-w-site mx-auto px-4 sm:px-6 h-[34px] flex items-center justify-between gap-4">
+      <!-- Left: Phone & Email -->
+      <div class="flex items-center gap-4 sm:gap-6 overflow-hidden">
+        <a href="tel:+918200879468" class="inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors whitespace-nowrap">
+          <svg class="w-3 h-3 text-white/90 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+          </svg>
+          <span>Call Us: +91 82008 79468</span>
+        </a>
+        <a href="mailto:info@alproperties.in" class="hidden sm:inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors whitespace-nowrap">
+          <svg class="w-3 h-3 text-white/90 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+          </svg>
+          <span>info@alproperties.in</span>
+        </a>
+      </div>
+
+      <!-- Right: Follow Us + Social Icons -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="hidden xs:inline text-slate-300 text-[10.5px]">Follow us:</span>
+        <!-- Instagram -->
+        <a href="#footer" aria-label="Instagram" class="text-slate-200 hover:text-white transition-colors p-0.5">
+          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/></svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="#footer" aria-label="LinkedIn" class="text-slate-200 hover:text-white transition-colors p-0.5">
+          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14Zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75ZM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68Zm1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+        </a>
+        <!-- Facebook -->
+        <a href="#footer" aria-label="Facebook" class="text-slate-200 hover:text-white transition-colors p-0.5">
+          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+        </a>
+        <!-- Twitter / X -->
+        <a href="#footer" aria-label="Twitter" class="text-slate-200 hover:text-white transition-colors p-0.5">
+          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 0 0 1.88-2.38 8.59 8.59 0 0 1-2.72 1.04 4.28 4.28 0 0 0-7.29 3.9A12.14 12.14 0 0 1 3.15 4.8a4.28 4.28 0 0 0 1.32 5.71 4.24 4.24 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.3 4.3 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.97A8.58 8.58 0 0 1 2 19.54a12.1 12.1 0 0 0 6.56 1.92c7.88 0 12.2-6.53 12.2-12.2 0-.19 0-.37-.01-.56A8.72 8.72 0 0 0 22.46 6Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. MAIN NAVIGATION BAR (White, 70px height, sticky on scroll)
+       ===================================================================== -->
+  <header id="mainHeader" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-shadow duration-300">
+    <div class="max-w-site mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between">
+      <!-- ALP Triangular Geometric Logo (Exact SVG Recreation) -->
+      <a href="#home" class="flex items-center gap-2.5 group" aria-label="Affluent Lifestyle Properties Home">
+        <svg width="64" height="52" viewBox="0 0 76 62" fill="none" xmlns="http://www.w3.org/2000/svg" class="transition-transform duration-300 group-hover:scale-[1.03]">
+          <!-- Outer Dark Charcoal/Navy Triangle Frame -->
+          <path d="M38 3L71 58H5L38 3Z" fill="#232830" />
+          <!-- Left Metallic Facet -->
+          <path d="M38 3L25.5 24.5L47 58H71L38 3Z" fill="#161b24" />
+          <!-- Inner Silver/White Stylized A Cutout -->
+          <path d="M38 14L57 49.5H49L38 29L27 49.5H19L38 14Z" fill="#f1f5f9" />
+          <!-- Inner Geometric Pillar / Roof Crossbar -->
+          <path d="M38 34L44.5 46.5H31.5L38 34Z" fill="#7c8798" />
+          <!-- Bottom Crisp Accent Line -->
+          <rect x="26" y="47.5" width="24" height="3.2" fill="#d9e0e8" />
+          <!-- Subtle Top Apex Highlight -->
+          <path d="M38 3L41 8.5H35L38 3Z" fill="#94a3b8" opacity="0.45" />
+        </svg>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-[13.5px] font-medium text-slate-700">
+        <a href="#home" class="text-navy-900 font-semibold relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-navy-900">Home</a>
+        <a href="#why-choose" class="hover:text-navy-900 transition-colors">About Us</a>
+
+        <!-- Properties Dropdown -->
+        <div class="relative group py-2">
+          <button type="button" class="inline-flex items-center gap-1 hover:text-navy-900 transition-colors">
+            <span>Properties</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="absolute left-0 top-full pt-1 w-48 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200">
+            <div class="bg-white rounded-lg shadow-xl border border-slate-100 py-1.5 text-[13px]">
+              <a href="#all-properties" onclick="filterByCategory('Villa')" class="block px-4 py-2 text-slate-700 hover:bg-surface hover:text-navy-900 transition-colors">Luxury Villas</a>
+              <a href="#all-properties" onclick="filterByCategory('Apartment')" class="block px-4 py-2 text-slate-700 hover:bg-surface hover:text-navy-900 transition-colors">Premium Apartments</a>
+              <a href="#all-properties" onclick="filterByCategory('Plots')" class="block px-4 py-2 text-slate-700 hover:bg-surface hover:text-navy-900 transition-colors">Plotted Developments</a>
+              <a href="#all-properties" onclick="filterByCategory('Commercial')" class="block px-4 py-2 text-slate-700 hover:bg-surface hover:text-navy-900 transition-colors">Commercial Spaces</a>
+              <div class="my-1 border-t border-slate-100"></div>
+              <a href="#all-properties" onclick="filterByCategory('All')" class="block px-4 py-2 font-semibold text-navy-900 hover:bg-surface transition-colors">View All Properties</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#partners" class="hover:text-navy-900 transition-colors">Our Partners</a>
+        <a href="#footer" onclick="openContactModal(); return false;" class="hover:text-navy-900 transition-colors">Contact Us</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg text-navy-900 hover:bg-slate-100 transition-colors">
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-5 py-4 space-y-2.5 text-[14px] font-medium shadow-lg">
+      <a href="#home" class="block py-2 text-navy-900 font-semibold" onclick="toggleMobileMenu(false)">Home</a>
+      <a href="#why-choose" class="block py-2 text-slate-700 hover:text-navy-900" onclick="toggleMobileMenu(false)">About Us</a>
+      <a href="#featured" class="block py-2 text-slate-700 hover:text-navy-900" onclick="toggleMobileMenu(false)">Featured Properties</a>
+      <a href="#all-properties" class="block py-2 text-slate-700 hover:text-navy-900" onclick="toggleMobileMenu(false)">All Properties</a>
+      <a href="#partners" class="block py-2 text-slate-700 hover:text-navy-900" onclick="toggleMobileMenu(false)">Our Partners</a>
+      <button type="button" onclick="toggleMobileMenu(false); openContactModal();" class="w-full text-left py-2 text-navy-900 font-semibold">Contact Us</button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       3. HERO SECTION (Full-width real estate banner + notched buttons)
+       ===================================================================== -->
+  <section id="home" class="relative w-full h-[460px] sm:h-[490px] lg:h-[510px] overflow-hidden bg-[#dde4ec]">
+    <!-- Background Image Slider Container -->
+    <div id="heroBgImage" class="hero-bg-layer absolute inset-0 bg-cover bg-center scale-[1.01]"
+      style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1800&q=85');">
+    </div>
+
+    <!-- Soft Left-to-Right Bright Overlay matching the screenshot's airy white-to-photo blend -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#f8f9fb]/95 via-[#f4f6f9]/82 to-[#d8e1eb]/15"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#cbd5e1]/25 via-transparent to-white/25 pointer-events-none"></div>
+
+    <!-- Left Slider Arrow Button -->
+    <button id="heroPrevBtn" type="button" aria-label="Previous Slide"
+      class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-[26px] h-[26px] rounded bg-navy-900/90 hover:bg-navy-900 text-white flex items-center justify-center shadow-md transition-all hover:scale-105">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+      </svg>
+    </button>
+
+    <!-- Right Slider Arrow Button -->
+    <button id="heroNextBtn" type="button" aria-label="Next Slide"
+      class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-[26px] h-[26px] rounded bg-navy-900/90 hover:bg-navy-900 text-white flex items-center justify-center shadow-md transition-all hover:scale-105">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+      </svg>
+    </button>
+
+    <!-- Hero Content Container -->
+    <div class="relative z-10 max-w-site mx-auto px-10 sm:px-12 lg:px-6 h-full flex items-center">
+      <div class="max-w-[630px]">
+        <!-- Eyebrow -->
+        <p id="heroSubtitle" class="hero-anim-1 text-[13px] sm:text-[14px] font-semibold text-navy-900 tracking-wide mb-3">
+          Welcome to Affluent Lifestyle Properties
+        </p>
+
+        <!-- Main Headline -->
+        <h1 id="heroTitle" class="hero-anim-2 text-[28px] sm:text-[36px] lg:text-[41px] font-bold text-navy-900 leading-[1.2] tracking-[-0.015em] mb-7">
+          Premium Real Estate Solutions for a Better Lifestyle &amp; Smarter Investments
+        </h1>
+
+        <!-- Signature Notched Ribbon Buttons -->
+        <div class="hero-anim-3 flex flex-wrap items-center gap-4">
+          <!-- Outline Notched Button: Contact Us -->
+          <button type="button" onclick="openContactModal()" class="ribbon-btn-outline-wrap" aria-label="Contact Us">
+            <svg viewBox="0 0 160 42" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="1,1 159,1 148,21 159,41 1,41 12,21" fill="rgba(255,255,255,0.68)" stroke="#0b1c36" stroke-width="1.6" />
+            </svg>
+            <span class="ribbon-btn-outline-text">Contact Us</span>
+          </button>
+
+          <!-- Solid Dark Navy Notched Button: Know More -->
+          <a href="#featured" class="ribbon-btn-solid">
+            Know More
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. PROPERTY CATEGORIES SECTION (Soft light surface #f5f7fa)
+       ===================================================================== -->
+  <section id="categories" class="bg-surface py-[52px]">
+    <div class="max-w-site mx-auto px-4 sm:px-6">
+      <!-- Centered Title -->
+      <h2 class="reveal text-center text-[21px] sm:text-[23px] font-bold text-navy-900 tracking-[-0.01em] mb-8">
+        Property Categories
+      </h2>
+
+      <!-- 4 Category Cards Grid (exact gap: 20px) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Card 1: Villa -->
+        <button type="button" onclick="filterByCategory('Villa', true)"
+          class="reveal group text-left bg-white rounded-[8px] border border-[#e9eef4] px-4 py-3.5 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex items-center gap-3.5"
+          style="transition-delay: 40ms;">
+          <div class="w-[44px] h-[44px] rounded-[6px] bg-[#edf1f7] group-hover:bg-navy-900 text-navy-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 21V10l8-6 8 6v11M9 21v-6h6v6M10 11h4" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-[14px] font-bold text-navy-900 leading-snug">Villa</h3>
+            <p class="text-[11.5px] text-slate-500 mt-0.5">14 Properties</p>
+          </div>
+        </button>
+
+        <!-- Card 2: Apartment -->
+        <button type="button" onclick="filterByCategory('Apartment', true)"
+          class="reveal group text-left bg-white rounded-[8px] border border-[#e9eef4] px-4 py-3.5 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex items-center gap-3.5"
+          style="transition-delay: 110ms;">
+          <div class="w-[44px] h-[44px] rounded-[6px] bg-[#edf1f7] group-hover:bg-navy-900 text-navy-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M6 21V5.25A1.5 1.5 0 0 1 7.5 3.75h9A1.5 1.5 0 0 1 18 5.25V21M9 8.25h1.5m3 0H15M9 12h1.5m3 0H15M9 15.75h1.5m3 0H15" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-[14px] font-bold text-navy-900 leading-snug">Apartment</h3>
+            <p class="text-[11.5px] text-slate-500 mt-0.5">26 Properties</p>
+          </div>
+        </button>
+
+        <!-- Card 3: Plots -->
+        <button type="button" onclick="filterByCategory('Plots', true)"
+          class="reveal group text-left bg-white rounded-[8px] border border-[#e9eef4] px-4 py-3.5 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex items-center gap-3.5"
+          style="transition-delay: 180ms;">
+          <div class="w-[44px] h-[44px] rounded-[6px] bg-[#edf1f7] group-hover:bg-navy-900 text-navy-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-[14px] font-bold text-navy-900 leading-snug">Plots</h3>
+            <p class="text-[11.5px] text-slate-500 mt-0.5">19 Properties</p>
+          </div>
+        </button>
+
+        <!-- Card 4: Commercial -->
+        <button type="button" onclick="filterByCategory('Commercial', true)"
+          class="reveal group text-left bg-white rounded-[8px] border border-[#e9eef4] px-4 py-3.5 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex items-center gap-3.5"
+          style="transition-delay: 250ms;">
+          <div class="w-[44px] h-[44px] rounded-[6px] bg-[#edf1f7] group-hover:bg-navy-900 text-navy-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-[14px] font-bold text-navy-900 leading-snug">Commercial</h3>
+            <p class="text-[11.5px] text-slate-500 mt-0.5">12 Properties</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Centered Outlined Action Pill -->
+      <div class="reveal mt-8 text-center" style="transition-delay: 160ms;">
+        <button type="button" onclick="filterByCategory('All', true)"
+          class="inline-flex items-center gap-1.5 bg-white border border-navy-900/35 hover:border-navy-900 hover:bg-navy-900 hover:text-white text-navy-900 text-[11.5px] font-medium px-5 py-2 rounded-[6px] transition-all duration-250">
+          <span>View Categories</span>
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5 19.5 4.5m0 0H8.25m11.25 0v11.25" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. FEATURED PROPERTIES SECTION (Exact split image + navy bottom block)
+       ===================================================================== -->
+  <section id="featured" class="bg-white pt-[58px] pb-[44px]">
+    <div class="max-w-site mx-auto px-4 sm:px-6">
+      <!-- Section Header Row -->
+      <div class="reveal flex items-center justify-between gap-4 mb-7">
+        <h2 class="text-[21px] sm:text-[23px] font-bold text-navy-900 tracking-[-0.01em]">
+          Featured Properties
+        </h2>
+        <a href="#all-properties"
+          class="inline-flex items-center gap-1.5 bg-white border border-slate-300 hover:border-navy-900 hover:bg-navy-900 hover:text-white text-navy-900 text-[11.5px] font-medium px-4 py-[7px] rounded-[6px] transition-all duration-250 shrink-0">
+          <span>Explore Properties</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- 3 Featured Property Split Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- FEATURED CARD 1: Arvind SmartSpaces -->
+        <article class="reveal group flex flex-col" style="transition-delay: 40ms;">
+          <!-- Top Image Card -->
+          <div class="relative h-[252px] w-full rounded-[12px] overflow-hidden shadow-md bg-slate-200">
+            <img
+              src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=85"
+              alt="Arvind SmartSpaces Luxury Villa"
+              onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=Arvind+SmartSpaces'"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 pointer-events-none"></div>
+
+            <!-- Developer Logo Badge (Top Left) -->
+            <div class="absolute top-3 left-3 bg-white rounded-[6px] px-3 py-1.5 shadow-md flex flex-col items-center justify-center min-w-[106px]">
+              <span class="text-[#d4443b] font-extrabold text-[15px] leading-none tracking-tight">Arvind</span>
+              <span class="text-[#334155] font-bold text-[7px] tracking-[0.16em] mt-0.5 uppercase">SMARTSPACES</span>
+            </div>
+
+            <!-- Subtle Image Slide Indicators -->
+            <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
+              <span class="w-3.5 h-1 rounded-full bg-white"></span>
+              <span class="w-1.5 h-1 rounded-full bg-white/50"></span>
+              <span class="w-1.5 h-1 rounded-full bg-white/50"></span>
+            </div>
+          </div>
+
+          <!-- 10px Exact Gap -> Separate Dark Navy Info Card -->
+          <div class="mt-[10px] bg-navy-900 rounded-[12px] px-4 py-3.5 text-white shadow-md group-hover:bg-navy-850 transition-colors duration-300">
+            <!-- Small White Badge Pill -->
+            <div class="inline-flex items-center gap-1.5 bg-white text-navy-900 text-[10.5px] font-bold px-2.5 py-1 rounded-[5px] mb-2.5">
+              <svg class="w-3 h-3 text-navy-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5M4.5 21V9.75l7.5-6 7.5 6V21" />
+              </svg>
+              <span>Arvind SmartSpaces</span>
+            </div>
+
+            <!-- Details Row + View Details Pill -->
+            <div class="flex items-end justify-between gap-2">
+              <div class="space-y-1 text-[11px] text-slate-300">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125V21" />
+                  </svg>
+                  <span class="text-white/95 font-medium">Villa &amp; Golf Homes</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                  </svg>
+                  <span class="truncate max-w-[185px]">Sanand, Ahmedabad, Gujarat</span>
+                </div>
+              </div>
+
+              <button type="button"
+                onclick="openPropertyModal('Arvind Uplands 2.0', 'Villa & Golf Homes', 'Sanand, Ahmedabad, Gujarat', '₹3.2 Cr - ₹6.5 Cr', 'Ready to Move', 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=85', 'Arvind SmartSpaces')"
+                class="shrink-0 border border-white/75 hover:bg-white hover:text-navy-900 text-white text-[10.5px] font-medium px-3.5 py-1 rounded-full transition-all duration-200">
+                View Details
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- FEATURED CARD 2: Suryam -->
+        <article class="reveal group flex flex-col" style="transition-delay: 130ms;">
+          <!-- Top Image Card -->
+          <div class="relative h-[252px] w-full rounded-[12px] overflow-hidden shadow-md bg-slate-200">
+            <img
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85"
+              alt="Suryam Landscaped Luxury Residences"
+              onerror="this.src='https://placehold.co/600x400/14532d/ffffff?text=Suryam+Residences'"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 pointer-events-none"></div>
+
+            <!-- Developer Logo Badge (Top Left) -->
+            <div class="absolute top-3 left-3 bg-white rounded-[6px] px-3 py-1.5 shadow-md flex flex-col items-center justify-center min-w-[92px]">
+              <svg class="w-9 h-3.5 text-[#ea6a24]" viewBox="0 0 48 18" fill="none">
+                <path d="M12 16C12 9.4 17.4 4 24 4C30.6 4 36 9.4 36 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M24 1V3.5M14 4L16 5.8M34 4L32 5.8M8 10L10.5 11M40 10L37.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="text-[#7c2d12] font-bold text-[10px] tracking-[0.14em] leading-none">SURYAM</span>
+            </div>
+
+            <!-- Subtle Image Slide Indicators -->
+            <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
+              <span class="w-3.5 h-1 rounded-full bg-white"></span>
+              <span class="w-1.5 h-1 rounded-full bg-white/50"></span>
+              <span class="w-1.5 h-1 rounded-full bg-white/50"></span>
+            </div>
+          </div>
+
+          <!-- 10px Exact Gap -> Separate Dark Navy Info Card -->
+          <div class="mt-[10px] bg-navy-900 rounded-[12px] px-4 py-3.5 text-white shadow-md group-hover:bg-navy-850 transition-colors duration-300">
+            <div class="inline-flex items-center gap-1.5 bg-white text-navy-900 text-[10.5px] font-bold px-2.5 py-1 rounded-[5px] mb-2.5">
+              <svg class="w-3 h-3 text-navy-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M6 21V5.25h12V21" />
+              </svg>
+              <span>Suryam</span>
+            </div>
+
+            <div class="flex items-end justify-between gap-2">
+              <div class="space-y-1 text-[11px] text-slate-300">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125V21" />
+                  </svg>
+                  <span class="text-white/95 font-medium">Weekend Villas</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                  </svg>
+                  <span class="truncate max-w-[185px]">Bopal, Ahmedabad, Gujarat</span>
+                </div>
+              </div>
+
+              <button type="button"
+                onclick="openPropertyModal('Suryam Repose', 'Weekend Villas', 'Bopal, Ahmedabad, Gujarat', '₹2.4 Cr - ₹4.2 Cr', 'Ready to Move', 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85', 'Suryam Group')"
+                class="shrink-0 border border-white/75 hover:bg-white hover:text-navy-900 text-white text-[10.5px] font-medium px-3.5 py-1 rounded-full transition-all duration-200">
+                View Details
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- FEATURED CARD 3: Rewa -->
+        <article class="reveal group flex flex-col" style="transition-delay: 220ms;">
+          <!-- Top Image Card -->
+          <div class="relative h-[252px] w-full rounded-[12px] overflow-hidden shadow-md bg-slate-200">
+            <img
+              src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=85"
+              alt="Rewa Modern Luxury Apartments"
+              onerror="this.src='https://placehold.co/600x400/0f172a/ffffff?text=REWA+Residences'"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 pointer-events-none"></div>
+
+            <!-- Developer Logo Badge (Top Left) -->
+            <div class="absolute top-3 left-3 bg-white rounded-[6px] px-3.5 py-2 shadow-md flex items-center justify-center min-w-[82px]">
+              <span class="text-[#1995ad] font-extrabold text-[15px] tracking-[0.06em] leading-none">REWA</span>
+            </div>
+
+            <!-- Subtle Image Slide Indicators -->
+            <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
+              <span class="w-3.5 h-1 rounded-full bg-white"></span>
+              <span class="w-1.5 h-1 rounded-full bg-white/50"></span>
+              <span class="w-1.5 h-1 rounded-full bg-white/50"></span>
+            </div>
+          </div>
+
+          <!-- 10px Exact Gap -> Separate Dark Navy Info Card -->
+          <div class="mt-[10px] bg-navy-900 rounded-[12px] px-4 py-3.5 text-white shadow-md group-hover:bg-navy-850 transition-colors duration-300">
+            <div class="inline-flex items-center gap-1.5 bg-white text-navy-900 text-[10.5px] font-bold px-2.5 py-1 rounded-[5px] mb-2.5">
+              <svg class="w-3 h-3 text-navy-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M5.25 21V6.75h13.5V21" />
+              </svg>
+              <span>Rewa</span>
+            </div>
+
+            <div class="flex items-end justify-between gap-2">
+              <div class="space-y-1 text-[11px] text-slate-300">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125V21" />
+                  </svg>
+                  <span class="text-white/95 font-medium">3 &amp; 4 BHK Apartments</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                  </svg>
+                  <span class="truncate max-w-[185px]">GIFT City, Gandhinagar, Gujarat</span>
+                </div>
+              </div>
+
+              <button type="button"
+                onclick="openPropertyModal('Rewa Sky Residences', '3 & 4 BHK Apartments', 'GIFT City, Gandhinagar, Gujarat', '₹1.65 Cr - ₹2.85 Cr', 'Under Construction', 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=85', 'Rewa Developers')"
+                class="shrink-0 border border-white/75 hover:bg-white hover:text-navy-900 text-white text-[10.5px] font-medium px-3.5 py-1 rounded-full transition-all duration-200">
+                View Details
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. WHY CHOOSE AFFLUENT LIFESTYLE PROPERTIES (Split Content + Accordion)
+       ===================================================================== -->
+  <section id="why-choose" class="bg-white pt-[24px] pb-[64px]">
+    <div class="max-w-site mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- Left Column (5 cols) -->
+        <div class="reveal-left lg:col-span-5 pr-0 lg:pr-4">
+          <h2 class="text-[20px] sm:text-[22px] font-bold text-navy-900 tracking-[-0.01em] leading-snug mb-4">
+            Why Choose Affluent Lifestyle Properties
+          </h2>
+          <p class="text-[12.5px] sm:text-[13px] text-slate-600 leading-[1.75] mb-3.5">
+            Acquiring a premium home or smart investment at Affluent Lifestyle Properties means partnering with dedicated real estate advisors who value transparency, quality, and long-term appreciation.
+          </p>
+          <p class="text-[12.5px] sm:text-[13px] text-slate-600 leading-[1.75] mb-6">
+            Our handpicked portfolio connects discerning buyers directly with Gujarat's most trusted and celebrated developers.
+          </p>
+
+          <a href="#all-properties"
+            class="inline-flex items-center gap-1.5 bg-white border border-navy-900/50 hover:bg-navy-900 hover:text-white text-navy-900 text-[11.5px] font-medium px-4 py-2 rounded-[6px] transition-all duration-250">
+            <span>Explore Properties</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5 19.5 4.5m0 0H8.25m11.25 0v11.25" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Right Column (7 cols): 5 Expandable Accordion Bars -->
+        <div class="reveal-right lg:col-span-7 space-y-[11px]" id="whyAccordion">
+          <!-- Accordion Item 1 -->
+          <div class="accordion-item bg-white border border-[#e3e8ef] rounded-[6px] shadow-[0_1px_4px_rgba(11,28,54,0.03)] hover:border-navy-900/30 transition-colors">
+            <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between gap-4 text-left">
+              <span class="text-[13px] font-medium text-navy-900">Best Developer Partners in Prime Regions</span>
+              <span class="accordion-icon w-[20px] h-[20px] rounded-full bg-navy-900 text-white flex items-center justify-center shrink-0">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <p class="px-4 pb-3.5 text-[12.5px] text-slate-600 leading-relaxed border-t border-slate-100 pt-2.5">
+                  We collaborate exclusively with Tier-1, track-record-proven developers including Arvind SmartSpaces, Suryam, Shafalya, and leading township creators across Ahmedabad, Gandhinagar, and Dholera SIR.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion Item 2 -->
+          <div class="accordion-item bg-white border border-[#e3e8ef] rounded-[6px] shadow-[0_1px_4px_rgba(11,28,54,0.03)] hover:border-navy-900/30 transition-colors">
+            <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between gap-4 text-left">
+              <span class="text-[13px] font-medium text-navy-900">Clear Legal Titles &amp; Complete RERA Compliance</span>
+              <span class="accordion-icon w-[20px] h-[20px] rounded-full bg-navy-900 text-white flex items-center justify-center shrink-0">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <p class="px-4 pb-3.5 text-[12.5px] text-slate-600 leading-relaxed border-t border-slate-100 pt-2.5">
+                  Every listed villa, apartment, and plotted development undergoes rigorous due diligence—ensuring clear NA/NOC titles, verified GujRERA registrations, and zero hidden legal hurdles.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion Item 3 -->
+          <div class="accordion-item bg-white border border-[#e3e8ef] rounded-[6px] shadow-[0_1px_4px_rgba(11,28,54,0.03)] hover:border-navy-900/30 transition-colors">
+            <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between gap-4 text-left">
+              <span class="text-[13px] font-medium text-navy-900">Personalized Property Consultation</span>
+              <span class="accordion-icon w-[20px] h-[20px] rounded-full bg-navy-900 text-white flex items-center justify-center shrink-0">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <p class="px-4 pb-3.5 text-[12.5px] text-slate-600 leading-relaxed border-t border-slate-100 pt-2.5">
+                  Our advisors tailor shortlists to your exact lifestyle goals, commute needs, budget range, and investment horizon—saving weeks of unproductive site visits.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion Item 4 -->
+          <div class="accordion-item bg-white border border-[#e3e8ef] rounded-[6px] shadow-[0_1px_4px_rgba(11,28,54,0.03)] hover:border-navy-900/30 transition-colors">
+            <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between gap-4 text-left">
+              <span class="text-[13px] font-medium text-navy-900">End-to-End Buying Support</span>
+              <span class="accordion-icon w-[20px] h-[20px] rounded-full bg-navy-900 text-white flex items-center justify-center shrink-0">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <p class="px-4 pb-3.5 text-[12.5px] text-slate-600 leading-relaxed border-t border-slate-100 pt-2.5">
+                  From private site tours and price negotiation to home loan assistance, documentation, and smooth key handover, our relationship managers stand beside you at every step.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion Item 5 -->
+          <div class="accordion-item bg-white border border-[#e3e8ef] rounded-[6px] shadow-[0_1px_4px_rgba(11,28,54,0.03)] hover:border-navy-900/30 transition-colors">
+            <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between gap-4 text-left">
+              <span class="text-[13px] font-medium text-navy-900">High ROI Investment Opportunities</span>
+              <span class="accordion-icon w-[20px] h-[20px] rounded-full bg-navy-900 text-white flex items-center justify-center shrink-0">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <p class="px-4 pb-3.5 text-[12.5px] text-slate-600 leading-relaxed border-t border-slate-100 pt-2.5">
+                  Gain early-access pre-launch opportunities in high-growth infrastructure corridors like GIFT City, SG Highway, Sanand, and Dholera Smart City for superior long-term returns.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. EXPLORE CITIES SECTION (Soft grey-blue surface #f5f7fa, 6 cards)
+       ===================================================================== -->
+  <section id="cities" class="bg-surface py-[56px]">
+    <div class="max-w-site mx-auto px-4 sm:px-6">
+      <!-- Header Row -->
+      <div class="reveal flex items-center justify-between gap-4 mb-7">
+        <h2 class="text-[21px] sm:text-[23px] font-bold text-navy-900 tracking-[-0.01em]">
+          Explore Cities
+        </h2>
+        <button type="button" onclick="filterByCity('All', true)"
+          class="inline-flex items-center gap-1.5 bg-white border border-slate-300 hover:border-navy-900 hover:bg-navy-900 hover:text-white text-navy-900 text-[11.5px] font-medium px-4 py-[7px] rounded-[6px] transition-all duration-250 shrink-0">
+          <span>Explore Cities</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 6 City Cards Grid (exact gap: 16px) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <!-- Ahmedabad -->
+        <button type="button" onclick="filterByCity('Ahmedabad', true)"
+          class="reveal group text-left bg-white rounded-[8px] border border-[#e9eef4] p-4 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300"
+          style="transition-delay: 30ms;">
+          <div class="w-[30px] h-[30px] rounded-full bg-navy-900 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M6 21V6.75h5.25V21m2.25 0V10.5H18V21" />
+            </svg>
+          </div>
+          <h3 class="text-[13.5px] font-bold text-navy-900 leading-snug">Ahmedabad</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">42 Properties</p>
+        </button>
+
+        <!-- Gandhinagar -->
+        <button type="button" onclick="filterByCity('Gandhinagar', true)"
+          class="reveal group text-left bg-white rounded-[8px] border border-[#e9eef4] p-4 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300"
+          style="transition-delay: 80ms;">
+          <div class="w-[30px] h-[30px] rounded-full bg-navy-900 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18" />
+            </svg>
+          </div>
+          <h3 class="text-[13.5px] font-bold text-navy-900 leading-snug">Gandhinagar</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">18 Properties</p>
+        </button>
+
+        <!-- Vadodara -->
+        <button type="button" onclick="filterByCity('Vadodara', true)"
+          class="reveal group text-left bg-white rounded-[8px] border border-[#e9eef4] p-4 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300"
+          style="transition-delay: 130ms;">
+          <div class="w-[30px] h-[30px] rounded-full bg-navy-900 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+            </svg>
+          </div>
+          <h3 class="text-[13.5px] font-bold text-navy-900 leading-snug">Vadodara</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">14 Properties</p>
+        </button>
+
+        <!-- Surat -->
+        <button type="button" onclick="filterByCity('Surat', true)"
+          class="reveal group text-left bg-white rounded-[8px] border border-[#e9eef4] p-4 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300"
+          style="transition-delay: 180ms;">
+          <div class="w-[30px] h-[30px] rounded-full bg-navy-900 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21" />
+            </svg>
+          </div>
+          <h3 class="text-[13.5px] font-bold text-navy-900 leading-snug">Surat</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">16 Properties</p>
+        </button>
+
+        <!-- Rajkot -->
+        <button type="button" onclick="filterByCity('Rajkot', true)"
+          class="reveal group text-left bg-white rounded-[8px] border border-[#e9eef4] p-4 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300"
+          style="transition-delay: 230ms;">
+          <div class="w-[30px] h-[30px] rounded-full bg-navy-900 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125V21m-9 0h10.5M4.5 9.75l7.5-6 7.5 6" />
+            </svg>
+          </div>
+          <h3 class="text-[13.5px] font-bold text-navy-900 leading-snug">Rajkot</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">9 Properties</p>
+        </button>
+
+        <!-- Dholera SIR -->
+        <button type="button" onclick="filterByCity('Dholera SIR', true)"
+          class="reveal group text-left bg-white rounded-[8px] border border-[#e9eef4] p-4 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300"
+          style="transition-delay: 280ms;">
+          <div class="w-[30px] h-[30px] rounded-full bg-navy-900 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z" />
+            </svg>
+          </div>
+          <h3 class="text-[13.5px] font-bold text-navy-900 leading-snug">Dholera SIR</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">12 Properties</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. ALL PROPERTIES SECTION (4x2 Grid = 8 Cards + Load More Button)
+       ===================================================================== -->
+  <section id="all-properties" class="bg-white pt-[60px] pb-[44px]">
+    <div class="max-w-site mx-auto px-4 sm:px-6">
+      <!-- Header Row -->
+      <div class="reveal flex flex-wrap items-center justify-between gap-4 mb-7">
+        <div class="flex items-center gap-3">
+          <h2 class="text-[21px] sm:text-[23px] font-bold text-navy-900 tracking-[-0.01em]">
+            All Properties
+          </h2>
+          <!-- Active Filter Pill (hidden when showing all) -->
+          <span id="activeFilterBadge" class="hidden inline-flex items-center gap-1.5 bg-surface border border-slate-200 text-navy-900 text-[11px] font-semibold px-2.5 py-1 rounded-full">
+            <span id="activeFilterText">Filtered</span>
+            <button type="button" onclick="resetFilters()" aria-label="Clear filter" class="text-slate-500 hover:text-navy-900">
+              &times;
+            </button>
+          </span>
+        </div>
+
+        <button type="button" onclick="resetFilters()"
+          class="inline-flex items-center gap-1.5 bg-white border border-slate-300 hover:border-navy-900 hover:bg-navy-900 hover:text-white text-navy-900 text-[11.5px] font-medium px-4 py-[7px] rounded-[6px] transition-all duration-250 shrink-0">
+          <span>Explore All Properties</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 4-Column Property Grid (Rendered by JS for clean filtering + Load More) -->
+      <div id="propertiesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated on load -->
+      </div>
+
+      <!-- Load More Properties Centered Outlined Button -->
+      <div class="reveal mt-9 text-center">
+        <button id="loadMoreBtn" type="button" onclick="toggleLoadMore()"
+          class="inline-flex items-center gap-1.5 bg-white border border-navy-900/35 hover:border-navy-900 hover:bg-navy-900 hover:text-white text-navy-900 text-[11.5px] font-medium px-5 py-2 rounded-[6px] transition-all duration-250">
+          <span id="loadMoreText">Load More Properties</span>
+          <svg id="loadMoreIcon" class="w-3 h-3 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       9. OUR PARTNER DEVELOPERS SECTION (Circular white logo badges)
+       ===================================================================== -->
+  <section id="partners" class="bg-white pt-[32px] pb-[72px] overflow-hidden">
+    <div class="max-w-site mx-auto px-4 sm:px-6 mb-9">
+      <h2 class="reveal text-center text-[21px] sm:text-[23px] font-bold text-navy-900 tracking-[-0.01em]">
+        Our Partner Developers
+      </h2>
+    </div>
+
+    <!-- Smooth Continuous Circular Badge Strip (Exact circular aesthetic from layout) -->
+    <div class="reveal-scale partner-marquee-wrapper relative max-w-[1320px] mx-auto px-4 overflow-hidden">
+      <!-- Subtle edge fades -->
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-16 bg-gradient-to-r from-white to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-16 bg-gradient-to-l from-white to-transparent z-10"></div>
+
+      <div class="partner-marquee-track gap-6 py-2">
+        <!-- Set 1 (6 Partner Developer Circles) -->
+        <!-- 1. Arvind SmartSpaces -->
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center p-4 shrink-0">
+          <span class="text-[#d4443b] font-extrabold text-[21px] leading-none tracking-tight">Arvind</span>
+          <span class="text-[#475569] font-bold text-[8px] tracking-[0.18em] mt-1 uppercase">SMARTSPACES</span>
+        </div>
+
+        <!-- 2. Suryam -->
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center p-4 shrink-0">
+          <svg class="w-12 h-5 text-[#ea6a24] mb-0.5" viewBox="0 0 60 24" fill="none">
+            <path d="M14 21C14 12.2 21.2 5 30 5C38.8 5 46 12.2 46 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M30 1V4M18 4.5L20.5 7M42 4.5L39.5 7M9 12L12.5 13M51 12L47.5 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="text-[#7c2d12] font-extrabold text-[14px] tracking-[0.12em] leading-none">SURYAM</span>
+          <span class="text-slate-400 text-[6.5px] tracking-[0.16em] mt-1 uppercase">DESIGN &amp; DEVELOP</span>
+        </div>
+
+        <!-- 3. Golden Architectural Towers on Black Pill -->
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex items-center justify-center p-4 shrink-0">
+          <div class="w-[98px] h-[48px] rounded-[8px] bg-[#0d0f12] flex flex-col items-center justify-center px-2 shadow-inner">
+            <svg class="w-8 h-6 text-[#d4a448]" viewBox="0 0 36 26" fill="currentColor">
+              <rect x="6" y="10" width="4" height="14" rx="0.5"/>
+              <rect x="12" y="5" width="5" height="19" rx="0.5"/>
+              <rect x="19" y="2" width="5" height="22" rx="0.5"/>
+              <rect x="26" y="8" width="4" height="16" rx="0.5"/>
+            </svg>
+            <span class="text-[#d4a448] text-[6px] font-bold tracking-[0.14em] uppercase mt-0.5">SHIVALIK GROUP</span>
+          </div>
+        </div>
+
+        <!-- 4. Golden Hexagon Mark + Properties -->
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-1.5 p-4 shrink-0">
+          <svg class="w-7 h-7 text-[#b88940] shrink-0" viewBox="0 0 32 32" fill="none">
+            <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke="currentColor" stroke-width="2.2"/>
+            <polygon points="16,7 23,11 23,21 16,25 9,21 9,11" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 11V21M12 16H20" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <div class="leading-tight">
+            <div class="text-[#8a652a] font-bold text-[10px] tracking-wide">A&amp;B</div>
+            <div class="text-slate-500 font-semibold text-[7px] tracking-wider uppercase">PROPERTIES</div>
+          </div>
+        </div>
+
+        <!-- 5. SHAFALYA -->
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-1.5 p-4 shrink-0">
+          <div class="w-4 h-6 rounded-sm bg-gradient-to-b from-[#6b21a8] to-[#c026d3] shrink-0"></div>
+          <div class="leading-none">
+            <span class="text-[#4c1d95] font-extrabold text-[13px] tracking-tight block">SHAFALYA</span>
+            <span class="text-slate-400 text-[6px] tracking-[0.14em] uppercase mt-0.5 block">INFRASTRUCTURE</span>
+          </div>
+        </div>
+
+        <!-- 6. Teal / Navy Architectural Spire -->
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center p-4 shrink-0">
+          <svg class="w-10 h-11" viewBox="0 0 44 48" fill="none">
+            <path d="M10 40V16L18 11V40H10Z" fill="#0f766e"/>
+            <path d="M20 40V6L28 11V40H20Z" fill="#0b1c36"/>
+            <path d="M30 40V18L36 22V40H30Z" fill="#14b8a6"/>
+            <rect x="6" y="40" width="32" height="2.5" rx="1" fill="#0b1c36"/>
+          </svg>
+          <span class="text-navy-900 font-bold text-[7.5px] tracking-[0.16em] mt-1 uppercase">TRUEVALUE</span>
+        </div>
+
+        <!-- 7. REWA -->
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center p-4 shrink-0">
+          <span class="text-[#1995ad] font-extrabold text-[20px] tracking-[0.08em] leading-none">REWA</span>
+          <span class="text-slate-400 text-[7px] tracking-[0.18em] mt-1 uppercase">DEVELOPERS</span>
+        </div>
+
+        <!-- Duplicate Set 2 for Seamless Infinite Loop -->
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center p-4 shrink-0">
+          <span class="text-[#d4443b] font-extrabold text-[21px] leading-none tracking-tight">Arvind</span>
+          <span class="text-[#475569] font-bold text-[8px] tracking-[0.18em] mt-1 uppercase">SMARTSPACES</span>
+        </div>
+
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center p-4 shrink-0">
+          <svg class="w-12 h-5 text-[#ea6a24] mb-0.5" viewBox="0 0 60 24" fill="none">
+            <path d="M14 21C14 12.2 21.2 5 30 5C38.8 5 46 12.2 46 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M30 1V4M18 4.5L20.5 7M42 4.5L39.5 7M9 12L12.5 13M51 12L47.5 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="text-[#7c2d12] font-extrabold text-[14px] tracking-[0.12em] leading-none">SURYAM</span>
+          <span class="text-slate-400 text-[6.5px] tracking-[0.16em] mt-1 uppercase">DESIGN &amp; DEVELOP</span>
+        </div>
+
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex items-center justify-center p-4 shrink-0">
+          <div class="w-[98px] h-[48px] rounded-[8px] bg-[#0d0f12] flex flex-col items-center justify-center px-2 shadow-inner">
+            <svg class="w-8 h-6 text-[#d4a448]" viewBox="0 0 36 26" fill="currentColor">
+              <rect x="6" y="10" width="4" height="14" rx="0.5"/>
+              <rect x="12" y="5" width="5" height="19" rx="0.5"/>
+              <rect x="19" y="2" width="5" height="22" rx="0.5"/>
+              <rect x="26" y="8" width="4" height="16" rx="0.5"/>
+            </svg>
+            <span class="text-[#d4a448] text-[6px] font-bold tracking-[0.14em] uppercase mt-0.5">SHIVALIK GROUP</span>
+          </div>
+        </div>
+
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-1.5 p-4 shrink-0">
+          <svg class="w-7 h-7 text-[#b88940] shrink-0" viewBox="0 0 32 32" fill="none">
+            <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke="currentColor" stroke-width="2.2"/>
+            <polygon points="16,7 23,11 23,21 16,25 9,21 9,11" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 11V21M12 16H20" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <div class="leading-tight">
+            <div class="text-[#8a652a] font-bold text-[10px] tracking-wide">A&amp;B</div>
+            <div class="text-slate-500 font-semibold text-[7px] tracking-wider uppercase">PROPERTIES</div>
+          </div>
+        </div>
+
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-1.5 p-4 shrink-0">
+          <div class="w-4 h-6 rounded-sm bg-gradient-to-b from-[#6b21a8] to-[#c026d3] shrink-0"></div>
+          <div class="leading-none">
+            <span class="text-[#4c1d95] font-extrabold text-[13px] tracking-tight block">SHAFALYA</span>
+            <span class="text-slate-400 text-[6px] tracking-[0.14em] uppercase mt-0.5 block">INFRASTRUCTURE</span>
+          </div>
+        </div>
+
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center p-4 shrink-0">
+          <svg class="w-10 h-11" viewBox="0 0 44 48" fill="none">
+            <path d="M10 40V16L18 11V40H10Z" fill="#0f766e"/>
+            <path d="M20 40V6L28 11V40H20Z" fill="#0b1c36"/>
+            <path d="M30 40V18L36 22V40H30Z" fill="#14b8a6"/>
+            <rect x="6" y="40" width="32" height="2.5" rx="1" fill="#0b1c36"/>
+          </svg>
+          <span class="text-navy-900 font-bold text-[7.5px] tracking-[0.16em] mt-1 uppercase">TRUEVALUE</span>
+        </div>
+
+        <div class="w-[138px] h-[138px] rounded-full bg-white border border-[#e7ecf2] shadow-partner hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center p-4 shrink-0">
+          <span class="text-[#1995ad] font-extrabold text-[20px] tracking-[0.08em] leading-none">REWA</span>
+          <span class="text-slate-400 text-[7px] tracking-[0.18em] mt-1 uppercase">DEVELOPERS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       10. FOOTER SECTION (Deep Navy #0b1c36 + Crisp White Bottom Bar)
+       ===================================================================== -->
+  <footer id="footer" class="bg-navy-900 text-white">
+    <div class="max-w-site mx-auto px-4 sm:px-6 pt-[44px] pb-[36px]">
+
+      <!-- Top Footer Row: Brand Block + 3-Part Contact Bar -->
+      <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-7 pb-7 border-b border-white/15 items-center">
+        <!-- Left Brand Block (4 cols) -->
+        <div class="lg:col-span-4 pr-0 lg:pr-6 lg:border-r lg:border-white/15">
+          <div class="inline-flex items-center bg-white rounded-[6px] px-3 py-1.5 mb-3 shadow-sm">
+            <svg width="46" height="38" viewBox="0 0 76 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M38 3L71 58H5L38 3Z" fill="#232830" />
+              <path d="M38 3L25.5 24.5L47 58H71L38 3Z" fill="#161b24" />
+              <path d="M38 14L57 49.5H49L38 29L27 49.5H19L38 14Z" fill="#f1f5f9" />
+              <path d="M38 34L44.5 46.5H31.5L38 34Z" fill="#7c8798" />
+              <rect x="26" y="47.5" width="24" height="3.2" fill="#d9e0e8" />
+            </svg>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-[1.65]">
+            Affluent Lifestyle Properties (ALP) delivers curated luxury residences, high-growth plots, and commercial real estate advisory across Gujarat.
+          </p>
+        </div>
+
+        <!-- Right 3-Column Contact Strip (8 cols) -->
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-0 sm:divide-x sm:divide-white/15">
+          <!-- Address -->
+          <div class="flex items-center gap-3 sm:pr-5">
+            <div class="w-[30px] h-[30px] rounded-[5px] bg-white text-navy-900 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+              </svg>
+            </div>
+            <p class="text-[11px] text-slate-200 leading-snug">
+              Titanium City Centre, Prahlad Nagar, Ahmedabad, Gujarat 380015
+            </p>
+          </div>
+
+          <!-- Email -->
+          <div class="flex items-center gap-3 sm:px-5">
+            <div class="w-[30px] h-[30px] rounded-[5px] bg-white text-navy-900 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+              </svg>
+            </div>
+            <a href="mailto:info@alproperties.in" class="text-[11px] text-slate-200 hover:text-white transition-colors break-all">
+              info@alproperties.in
+            </a>
+          </div>
+
+          <!-- Phone -->
+          <div class="flex items-center gap-3 sm:pl-5">
+            <div class="w-[30px] h-[30px] rounded-[5px] bg-white text-navy-900 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+              </svg>
+            </div>
+            <div class="text-[11px] text-slate-200 leading-snug">
+              <a href="tel:+918200879468" class="block hover:text-white transition-colors">+91 82008 79468</a>
+              <a href="tel:+919825012345" class="block hover:text-white transition-colors text-slate-300">+91 98250 12345</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Footer Row: 3 Structured Columns -->
+      <div class="reveal grid grid-cols-1 md:grid-cols-12 gap-8 pt-7">
+
+        <!-- Column 1: Property Listing (4 cols) -->
+        <div class="md:col-span-4">
+          <h3 class="text-[13px] font-semibold text-white pb-2.5 mb-4 border-b border-white/15">
+            Property Listing
+          </h3>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[11.5px] text-slate-300">
+            <a href="#all-properties" onclick="filterByCategory('Villa')" class="hover:text-white transition-colors">Luxury Villas</a>
+            <a href="#all-properties" onclick="filterByCity('Gandhinagar')" class="hover:text-white transition-colors">GIFT City Projects</a>
+            <a href="#all-properties" onclick="filterByCategory('Apartment')" class="hover:text-white transition-colors">Premium Apartments</a>
+            <a href="#all-properties" onclick="filterByCategory('Plots')" class="hover:text-white transition-colors">Plotted Developments</a>
+            <a href="#all-properties" onclick="filterByCategory('Commercial')" class="hover:text-white transition-colors">Commercial Spaces</a>
+            <a href="#all-properties" onclick="filterByCategory('Villa')" class="hover:text-white transition-colors">Weekend Villas</a>
+            <a href="#all-properties" onclick="filterByCity('Dholera SIR')" class="hover:text-white transition-colors">Dholera SIR Plots</a>
+            <a href="#featured" class="hover:text-white transition-colors">Ready to Move Homes</a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links (4 cols) -->
+        <div class="md:col-span-4">
+          <h3 class="text-[13px] font-semibold text-white pb-2.5 mb-4 border-b border-white/15">
+            Quick Links
+          </h3>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[11.5px] text-slate-300">
+            <a href="#home" class="hover:text-white transition-colors">Home</a>
+            <a href="#partners" class="hover:text-white transition-colors">Our Partners</a>
+            <a href="#why-choose" class="hover:text-white transition-colors">About Us</a>
+            <a href="#footer" onclick="openContactModal(); return false;" class="hover:text-white transition-colors">Contact Us</a>
+            <a href="#all-properties" class="hover:text-white transition-colors">Properties</a>
+            <a href="#footer" onclick="openContactModal(); return false;" class="hover:text-white transition-colors">Schedule Site Visit</a>
+            <a href="#cities" class="hover:text-white transition-colors">Explore Cities</a>
+            <a href="#why-choose" class="hover:text-white transition-colors">Privacy Policy</a>
+          </div>
+        </div>
+
+        <!-- Column 3: Get In Touch (Light Stylized Map Preview matching screenshot) -->
+        <div class="md:col-span-4">
+          <h3 class="text-[13px] font-semibold text-white pb-2.5 mb-4 border-b border-white/15">
+            Get In Touch
+          </h3>
+          <div class="relative w-full h-[118px] rounded-[6px] overflow-hidden border border-white/20 bg-[#eef2f6] group cursor-pointer" onclick="openContactModal()">
+            <!-- Crisp Vector Street Map of Prahlad Nagar, Ahmedabad -->
+            <svg viewBox="0 0 360 130" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="130" fill="#eef1f5" />
+              <!-- Parks / Green Zones -->
+              <polygon points="15,15 72,18 68,54 12,48" fill="#d9edd8" />
+              <polygon points="245,75 315,72 325,115 240,118" fill="#d9edd8" />
+              <polygon points="135,10 190,10 185,35 130,38" fill="#e1f0df" />
+              <!-- Water / Canal -->
+              <path d="M290 0 C282 40, 305 85, 295 130" stroke="#c3dcf5" stroke-width="10" fill="none" />
+              <!-- Secondary Roads -->
+              <path d="M0 32 L360 44 M0 82 L360 72 M45 0 L62 130 M120 0 L108 130 M228 0 L242 130" stroke="#ffffff" stroke-width="4" fill="none" />
+              <!-- Major Highway (SG Highway) -->
+              <path d="M168 0 L198 130" stroke="#fde49c" stroke-width="7" fill="none" />
+              <path d="M168 0 L198 130" stroke="#f6c756" stroke-width="1.2" fill="none" />
+              <!-- Cross Boulevard (100ft Prahlad Nagar Rd) -->
+              <path d="M0 64 L360 56" stroke="#fde49c" stroke-width="5.5" fill="none" />
+              <!-- Labels -->
+              <text x="20" y="96" fill="#64748b" font-size="8.5" font-family="Inter, sans-serif" font-weight="600">Prahlad Nagar</text>
+              <text x="195" y="28" fill="#64748b" font-size="8" font-family="Inter, sans-serif" font-weight="600">SG Highway</text>
+              <text x="255" y="100" fill="#4d7c4f" font-size="7.5" font-family="Inter, sans-serif">AUDA Garden</text>
+              <!-- Red Location Pin -->
+              <g transform="translate(181, 56)">
+                <circle cx="0" cy="0" r="10" fill="#ef4444" opacity="0.22" />
+                <path d="M0 -14 C-5 -14 -9 -10 -9 -5 C-9 1 0 9 0 9 C0 9 9 1 9 -5 C9 -10 5 -14 0 -14 Z" fill="#dc2626" />
+                <circle cx="0" cy="-5.5" r="3" fill="#ffffff" />
+              </g>
+            </svg>
+            <!-- Map Badge Overlay -->
+            <div class="absolute top-2 left-2 bg-white/95 text-navy-900 text-[9.5px] font-semibold px-2 py-0.5 rounded shadow-sm">
+              ALP Head Office, Ahmedabad
+            </div>
+            <!-- Mini Zoom Controls -->
+            <div class="absolute bottom-2 right-2 flex flex-col bg-white rounded shadow-sm border border-slate-200 text-[10px] font-bold text-slate-600 leading-none">
+              <span class="px-1.5 py-0.5 border-b border-slate-200">+</span>
+              <span class="px-1.5 py-0.5">&minus;</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom White Copyright Bar (Exact Match to Screenshot) -->
+    <div class="bg-white text-navy-900 border-t border-slate-200">
+      <div class="max-w-site mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]">
+        <p class="text-slate-600">
+          &copy; 2026 Affluent Lifestyle Properties (ALP). All Rights Reserved.
+        </p>
+        <div class="flex items-center gap-3 text-navy-900">
+          <span class="text-slate-500">Follow us:</span>
+          <a href="#footer" aria-label="Instagram" class="hover:text-navy-700 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/></svg>
+          </a>
+          <a href="#footer" aria-label="LinkedIn" class="hover:text-navy-700 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14Zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75ZM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68Zm1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          </a>
+          <a href="#footer" aria-label="Facebook" class="hover:text-navy-700 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+          </a>
+          <a href="#footer" aria-label="Twitter" class="hover:text-navy-700 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 0 0 1.88-2.38 8.59 8.59 0 0 1-2.72 1.04 4.28 4.28 0 0 0-7.29 3.9A12.14 12.14 0 0 1 3.15 4.8a4.28 4.28 0 0 0 1.32 5.71 4.24 4.24 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.3 4.3 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.97A8.58 8.58 0 0 1 2 19.54a12.1 12.1 0 0 0 6.56 1.92c7.88 0 12.2-6.53 12.2-12.2 0-.19 0-.37-.01-.56A8.72 8.72 0 0 0 22.46 6Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       PROPERTY QUICK-VIEW MODAL
+       ===================================================================== -->
+  <div id="propertyModal" class="modal-backdrop fixed inset-0 z-50 bg-navy-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-xl max-w-[540px] w-full overflow-hidden shadow-2xl border border-slate-100">
+      <div class="relative h-[220px] bg-slate-200">
+        <img id="modalPropImg" src="" alt="Property Preview" class="w-full h-full object-cover" />
+        <span id="modalPropStatus" class="absolute top-3 left-3 bg-navy-900/90 text-white text-[11px] font-medium px-2.5 py-1 rounded"></span>
+        <button type="button" onclick="closePropertyModal()" aria-label="Close"
+          class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-navy-900 flex items-center justify-center shadow-md font-bold text-lg leading-none">
+          &times;
+        </button>
+      </div>
+      <div class="p-5 sm:p-6">
+        <p id="modalPropDev" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1"></p>
+        <h3 id="modalPropTitle" class="text-[20px] font-bold text-navy-900 mb-2"></h3>
+        <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-[12.5px] text-slate-600 mb-4">
+          <span><strong class="text-navy-900">Type:</strong> <span id="modalPropType"></span></span>
+          <span><strong class="text-navy-900">Location:</strong> <span id="modalPropLoc"></span></span>
+          <span><strong class="text-navy-900">Budget:</strong> <span id="modalPropBudget"></span></span>
+        </div>
+        <p class="text-[12.5px] text-slate-600 leading-relaxed mb-5">
+          RERA-approved premium property curated by Affluent Lifestyle Properties. Request the complete e-brochure, floor plans, and private site-visit schedule directly from our advisory desk.
+        </p>
+        <div class="flex items-center justify-end gap-3">
+          <button type="button" onclick="closePropertyModal()"
+            class="px-4 py-2 rounded-[6px] border border-slate-300 text-slate-700 hover:bg-slate-50 text-[12.5px] font-medium transition-colors">
+            Close
+          </button>
+          <button type="button" onclick="closePropertyModal(); openContactModal(document.getElementById('modalPropTitle').textContent);"
+            class="px-5 py-2 rounded-[6px] bg-navy-900 hover:bg-navy-800 text-white text-[12.5px] font-semibold transition-colors">
+            Book Private Visit
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CONTACT / INQUIRY MODAL
+       ===================================================================== -->
+  <div id="contactModal" class="modal-backdrop fixed inset-0 z-50 bg-navy-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-xl max-w-[460px] w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <h3 class="text-[19px] font-bold text-navy-900">Connect with ALP Advisors</h3>
+          <p class="text-[12px] text-slate-500 mt-0.5">Get personalized recommendations &amp; exclusive developer pricing.</p>
+        </div>
+        <button type="button" onclick="closeContactModal()" aria-label="Close"
+          class="w-7 h-7 rounded-full hover:bg-slate-100 text-slate-500 hover:text-navy-900 flex items-center justify-center font-bold text-lg">
+          &times;
+        </button>
+      </div>
+
+      <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-[11.5px] font-semibold text-navy-900 mb-1">Full Name</label>
+          <input type="text" required placeholder="e.g. Aarav Patel"
+            class="w-full px-3.5 py-2 rounded-[6px] border border-slate-300 text-[13px] focus:outline-none focus:border-navy-900 transition-colors" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11.5px] font-semibold text-navy-900 mb-1">Phone Number</label>
+            <input type="tel" required placeholder="+91 98250 XXXXX"
+              class="w-full px-3.5 py-2 rounded-[6px] border border-slate-300 text-[13px] focus:outline-none focus:border-navy-900 transition-colors" />
+          </div>
+          <div>
+            <label class="block text-[11.5px] font-semibold text-navy-900 mb-1">Email Address</label>
+            <input type="email" required placeholder="you@example.com"
+              class="w-full px-3.5 py-2 rounded-[6px] border border-slate-300 text-[13px] focus:outline-none focus:border-navy-900 transition-colors" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11.5px] font-semibold text-navy-900 mb-1">Interested In</label>
+          <input id="contactInterestInput" type="text" placeholder="Luxury Villa, Apartment, Plots..."
+            class="w-full px-3.5 py-2 rounded-[6px] border border-slate-300 text-[13px] focus:outline-none focus:border-navy-900 transition-colors" />
+        </div>
+        <button type="submit"
+          class="w-full py-2.5 rounded-[6px] bg-navy-900 hover:bg-navy-800 text-white text-[13px] font-semibold transition-colors mt-1">
+          Request Callback
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Replaces alert() cleanly) -->
+  <div id="toastNotice"
+    class="fixed bottom-5 right-5 z-50 bg-navy-900 text-white text-[12.5px] font-medium px-4 py-3 rounded-lg shadow-xl border border-white/15 flex items-center gap-2.5 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+    </svg>
+    <span id="toastText">Thank you! Our advisor will reach out shortly.</span>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: Animations, Hero Slider, Accordion, Property Filtering
+       ===================================================================== -->
+  <script>
+    // ---------------------------------------------------------------------
+    // 1. ALL PROPERTIES DATASET (8 Primary Cards Matching Layout + 4 Extra)
+    // ---------------------------------------------------------------------
+    const PROPERTIES_DATA = [
+      {
+        title: 'Ambli Sovereign Villa',
+        category: 'Villa',
+        tagLabel: 'Luxury Villa',
+        status: 'Ready to Move',
+        city: 'Ahmedabad',
+        location: 'Ambli-Bopal, Ahmedabad',
+        budget: '₹3 Cr - ₹5 Cr',
+        developer: 'Arvind SmartSpaces',
+        img: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x400/1e3a5f/ffffff?text=Luxury+Villa'
+      },
+      {
+        title: 'Skyline Crest Residences',
+        category: 'Apartment',
+        tagLabel: 'Apartment',
+        status: 'Under Construction',
+        city: 'Ahmedabad',
+        location: 'SG Highway, Ahmedabad',
+        budget: '₹1.2 Cr - ₹2.4 Cr',
+        developer: 'Shafalya Infrastructure',
+        img: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x400/334155/ffffff?text=Apartment'
+      },
+      {
+        title: 'Sanand Green Meadows',
+        category: 'Plots',
+        tagLabel: 'Plots',
+        status: 'New Launch',
+        city: 'Ahmedabad',
+        location: 'Sanand, Ahmedabad',
+        budget: '₹45 Lac - ₹1.2 Cr',
+        developer: 'Suryam Group',
+        img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x400/166534/ffffff?text=Green+Plots'
+      },
+      {
+        title: 'Nalsarovar Retreat Villas',
+        category: 'Villa',
+        tagLabel: 'Villa',
+        status: 'Weekend Homes',
+        city: 'Ahmedabad',
+        location: 'Nalsarovar, Ahmedabad',
+        budget: '₹1.8 Cr - ₹3.2 Cr',
+        developer: 'Suryam Group',
+        img: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x400/0f172a/ffffff?text=Weekend+Villa'
+      },
+      {
+        title: 'Verdant Heights Tower',
+        category: 'Apartment',
+        tagLabel: 'Apartment',
+        status: 'Ready to Move',
+        city: 'Gandhinagar',
+        location: 'Kudasan, Gandhinagar',
+        budget: '₹85 Lac - ₹1.5 Cr',
+        developer: 'Rewa Developers',
+        img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x400/1e293b/ffffff?text=Gandhinagar+Apartments'
+      },
+      {
+        title: 'Dholera Smart Corridor Plots',
+        category: 'Plots',
+        tagLabel: 'Plots',
+        status: 'Plotted',
+        city: 'Dholera SIR',
+        location: 'Dholera SIR, Gujarat',
+        budget: '₹25 Lac - ₹60 Lac',
+        developer: 'A&B Properties',
+        img: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x400/78350f/ffffff?text=Dholera+SIR+Plots'
+      },
+      {
+        title: 'Bavla Grand Estate Plots',
+        category: 'Plots',
+        tagLabel: 'Weekend Plots',
+        status: 'Upcoming',
+        city: 'Ahmedabad',
+        location: 'Bavla, Ahmedabad',
+        budget: '₹50 Lac - ₹1.1 Cr',
+        developer: 'Arvind SmartSpaces',
+        img: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x400/15803d/ffffff?text=Weekend+Plots'
+      },
+      {
+        title: 'Titanium Business Atelier',
+        category: 'Commercial',
+        tagLabel: 'Commercial Space',
+        status: 'Ready to Move',
+        city: 'Ahmedabad',
+        location: 'Prahlad Nagar, Ahmedabad',
+        budget: '₹1.5 Cr - ₹4.5 Cr',
+        developer: 'Shivalik Group',
+        img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x400/334155/ffffff?text=Commercial+Space'
+      },
+      // Extra 4 Properties Revealed on "Load More Properties"
+      {
+        title: 'GIFT City Signature Suites',
+        category: 'Apartment',
+        tagLabel: 'Apartment',
+        status: 'New Launch',
+        city: 'Gandhinagar',
+        location: 'GIFT City, Gandhinagar',
+        budget: '₹1.4 Cr - ₹2.9 Cr',
+        developer: 'Rewa Developers',
+        img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x400/0f172a/ffffff?text=GIFT+City'
+      },
+      {
+        title: 'Alkapuri Royal Courtyard',
+        category: 'Villa',
+        tagLabel: 'Luxury Villa',
+        status: 'Ready to Move',
+        city: 'Vadodara',
+        location: 'Alkapuri, Vadodara',
+        budget: '₹2.1 Cr - ₹3.8 Cr',
+        developer: 'TrueValue Homes',
+        img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x400/1e293b/ffffff?text=Vadodara+Villa'
+      },
+      {
+        title: 'Vesu Diamond Commercial Hub',
+        category: 'Commercial',
+        tagLabel: 'Commercial Space',
+        status: 'Under Construction',
+        city: 'Surat',
+        location: 'Vesu, Surat',
+        budget: '₹1.1 Cr - ₹3.4 Cr',
+        developer: 'Shafalya Infrastructure',
+        img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x400/1e3a5f/ffffff?text=Surat+Commercial'
+      },
+      {
+        title: 'Kalawad Heritage Greens',
+        category: 'Plots',
+        tagLabel: 'Plots',
+        status: 'Ready to Move',
+        city: 'Rajkot',
+        location: 'Kalawad Road, Rajkot',
+        budget: '₹40 Lac - ₹95 Lac',
+        developer: 'A&B Properties',
+        img: 'https://images.unsplash.com/photo-1592595896551-12b371d546d5?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x400/14532d/ffffff?text=Rajkot+Plots'
+      }
+    ];
+
+    let activeCategory = 'All';
+    let activeCity = 'All';
+    let showAllLoaded = false;
+
+    function getCategoryIcon(category) {
+      if (category === 'Villa') {
+        return '<svg class="w-2.5 h-2.5 text-navy-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 21V10l8-6 8 6v11"/></svg>';
+      }
+      if (category === 'Apartment') {
+        return '<svg class="w-2.5 h-2.5 text-navy-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M6 21V5.25h12V21"/></svg>';
+      }
+      if (category === 'Plots') {
+        return '<svg class="w-2.5 h-2.5 text-navy-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 4.5h6v6h-6zm9 0h6v6h-6zm-9 9h6v6h-6zm9 0h6v6h-6z"/></svg>';
+      }
+      return '<svg class="w-2.5 h-2.5 text-navy-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5M4.5 3h15v18h-15z"/></svg>';
+    }
+
+    function renderProperties() {
+      const grid = document.getElementById('propertiesGrid');
+      const loadBtn = document.getElementById('loadMoreBtn');
+      const loadText = document.getElementById('loadMoreText');
+      const loadIcon = document.getElementById('loadMoreIcon');
+      const badge = document.getElementById('activeFilterBadge');
+      const badgeText = document.getElementById('activeFilterText');
+
+      let filtered = PROPERTIES_DATA.filter((item) => {
+        const matchCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchCity = activeCity === 'All' || item.city === activeCity;
+        return matchCat && matchCity;
+      });
+
+      // Update active filter indicator
+      if (activeCategory !== 'All' || activeCity !== 'All') {
+        badge.classList.remove('hidden');
+        badgeText.textContent = [activeCategory !== 'All' ? activeCategory : null, activeCity !== 'All' ? activeCity : null]
+          .filter(Boolean)
+          .join(' • ');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const limit = showAllLoaded ? filtered.length : 8;
+      const visibleItems = filtered.slice(0, limit);
+
+      if (visibleItems.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-surface rounded-xl border border-slate-200">
+            <p class="text-[14px] font-semibold text-navy-900 mb-1">No matching properties found</p>
+            <p class="text-[12px] text-slate-500 mb-4">Try clearing your active filter to view all curated residences.</p>
+            <button type="button" onclick="resetFilters()" class="px-4 py-2 bg-navy-900 text-white text-[12px] font-medium rounded-md">Show All Properties</button>
+          </div>
+        `;
+        loadBtn.classList.add('hidden');
+        return;
+      }
+
+      grid.innerHTML = visibleItems.map((prop, index) => `
+        <article
+          onclick="openPropertyModal('${prop.title.replace(/'/g, "\\'")}', '${prop.tagLabel}', '${prop.location}', '${prop.budget}', '${prop.status}', '${prop.img}', '${prop.developer}')"
+          class="reveal is-visible group cursor-pointer bg-white rounded-[10px] border border-[#e7ecf3] overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300"
+          style="animation: heroFadeUp 0.45s cubic-bezier(0.22,1,0.36,1) ${Math.min(index * 55, 350)}ms both;">
+          <!-- Image Box -->
+          <div class="relative h-[156px] w-full overflow-hidden bg-slate-200">
+            <img
+              src="${prop.img}"
+              alt="${prop.title}"
+              loading="lazy"
+              onerror="this.src='${prop.fallback}'"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/15 pointer-events-none"></div>
+
+            <!-- Top-Left Status Badge -->
+            <span class="absolute top-2.5 left-2.5 bg-navy-900/90 text-white text-[9.5px] font-medium px-2.5 py-[3px] rounded-[4px] tracking-wide">
+              ${prop.status}
+            </span>
+
+            <!-- Bottom-Left Category White Pill -->
+            <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 bg-white/95 text-navy-900 text-[9.5px] font-bold px-2 py-[3px] rounded-[4px] shadow-sm">
+              ${getCategoryIcon(prop.category)}
+              <span>${prop.tagLabel}</span>
+            </span>
+          </div>
+
+          <!-- Compact Card Footer (Location + Budget) -->
+          <div class="px-3.5 py-3">
+            <p class="text-[11px] text-slate-600 truncate">
+              <span class="font-semibold text-navy-900">Location:</span> ${prop.location}
+            </p>
+            <p class="text-[11px] text-slate-600 mt-1 truncate">
+              <span class="font-semibold text-navy-900">Budget:</span> ${prop.budget}
+            </p>
+          </div>
+        </article>
+      `).join('');
+
+      if (filtered.length > 8) {
+        loadBtn.classList.remove('hidden');
+        loadText.textContent = showAllLoaded ? 'Show Less Properties' : 'Load More Properties';
+        loadIcon.style.transform = showAllLoaded ? 'rotate(180deg)' : 'rotate(0deg)';
+      } else {
+        loadBtn.classList.add('hidden');
+      }
+    }
+
+    function filterByCategory(category, scrollToSection = false) {
+      activeCategory = category;
+      activeCity = 'All';
+      showAllLoaded = false;
+      renderProperties();
+      if (scrollToSection) {
+        document.getElementById('all-properties').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function filterByCity(city, scrollToSection = false) {
+      activeCity = city;
+      activeCategory = 'All';
+      showAllLoaded = false;
+      renderProperties();
+      if (scrollToSection) {
+        document.getElementById('all-properties').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function resetFilters() {
+      activeCategory = 'All';
+      activeCity = 'All';
+      showAllLoaded = false;
+      renderProperties();
+    }
+
+    function toggleLoadMore() {
+      showAllLoaded = !showAllLoaded;
+      renderProperties();
+    }
+
+    // ---------------------------------------------------------------------
+    // 2. HERO INTERACTIVE SLIDER (Left / Right Arrow Controls)
+    // ---------------------------------------------------------------------
+    const HERO_SLIDES = [
+      {
+        subtitle: 'Welcome to Affluent Lifestyle Properties',
+        title: 'Premium Real Estate Solutions for a Better Lifestyle & Smarter Investments',
+        bg: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1800&q=85'
+      },
+      {
+        subtitle: 'Exclusive Luxury Residences Across Gujarat',
+        title: 'Curated Villas, Sky Apartments & High-Growth Investment Plots',
+        bg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85'
+      },
+      {
+        subtitle: 'Trusted Advisory • Verified RERA Projects',
+        title: 'Seamless Property Buying with Gujarat’s Leading Developers',
+        bg: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1800&q=85'
+      }
+    ];
+
+    let currentHeroSlide = 0;
+
+    function updateHeroSlide(index) {
+      currentHeroSlide = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
+      const slide = HERO_SLIDES[currentHeroSlide];
+      const bgEl = document.getElementById('heroBgImage');
+      const subEl = document.getElementById('heroSubtitle');
+      const titleEl = document.getElementById('heroTitle');
+
+      bgEl.style.opacity = '0.35';
+      subEl.style.opacity = '0';
+      titleEl.style.opacity = '0';
+
+      setTimeout(() => {
+        bgEl.style.backgroundImage = `url('${slide.bg}')`;
+        subEl.textContent = slide.subtitle;
+        titleEl.textContent = slide.title;
+        bgEl.style.opacity = '1';
+        subEl.style.transition = 'opacity 0.45s ease';
+        titleEl.style.transition = 'opacity 0.55s ease';
+        subEl.style.opacity = '1';
+        titleEl.style.opacity = '1';
+      }, 220);
+    }
+
+    document.getElementById('heroPrevBtn').addEventListener('click', () => updateHeroSlide(currentHeroSlide - 1));
+    document.getElementById('heroNextBtn').addEventListener('click', () => updateHeroSlide(currentHeroSlide + 1));
+
+    // ---------------------------------------------------------------------
+    // 3. ACCORDION INTERACTION ("Why Choose ALP")
+    // ---------------------------------------------------------------------
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const parent = trigger.closest('.accordion-item');
+        const wasOpen = parent.classList.contains('open');
+        document.querySelectorAll('.accordion-item').forEach((item) => item.classList.remove('open'));
+        if (!wasOpen) {
+          parent.classList.add('open');
+        }
+      });
+    });
+
+    // ---------------------------------------------------------------------
+    // 4. MOBILE MENU & STICKY HEADER ELEVATION
+    // ---------------------------------------------------------------------
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobileMenu');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+
+      menu.classList.toggle('hidden', !shouldOpen);
+      openIcon.classList.toggle('hidden', shouldOpen);
+      closeIcon.classList.toggle('hidden', !shouldOpen);
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => toggleMobileMenu());
+
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('mainHeader');
+      if (window.scrollY > 20) {
+        header.classList.add('shadow-md');
+      } else {
+        header.classList.remove('shadow-md');
+      }
+    }, { passive: true });
+
+    // ---------------------------------------------------------------------
+    // 5. MODALS & TOAST NOTIFICATIONS
+    // ---------------------------------------------------------------------
+    function openPropertyModal(title, type, location, budget, status, img, dev) {
+      document.getElementById('modalPropTitle').textContent = title;
+      document.getElementById('modalPropType').textContent = type;
+      document.getElementById('modalPropLoc').textContent = location;
+      document.getElementById('modalPropBudget').textContent = budget;
+      document.getElementById('modalPropStatus').textContent = status;
+      document.getElementById('modalPropImg').src = img;
+      document.getElementById('modalPropDev').textContent = dev;
+      document.getElementById('propertyModal').classList.add('active');
+    }
+
+    function closePropertyModal() {
+      document.getElementById('propertyModal').classList.remove('active');
+    }
+
+    function openContactModal(prefillInterest = '') {
+      const input = document.getElementById('contactInterestInput');
+      if (prefillInterest) input.value = prefillInterest;
+      document.getElementById('contactModal').classList.add('active');
+    }
+
+    function closeContactModal() {
+      document.getElementById('contactModal').classList.remove('active');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastNotice');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 3600);
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      event.target.reset();
+      closeContactModal();
+      showToast('Inquiry received! Our ALP property advisor will contact you shortly.');
+    }
+
+    // Close modals on backdrop click or Escape key
+    ['propertyModal', 'contactModal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          e.target.classList.remove('active');
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePropertyModal();
+        closeContactModal();
+      }
+    });
+
+    // ---------------------------------------------------------------------
+    // 6. SCROLL-REVEAL INTERSECTION OBSERVER (Smooth Fade-In Animations)
+    // ---------------------------------------------------------------------
+    function initScrollReveals() {
+      const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -36px 0px'
+        }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+    }
+
+    // Initialize on DOM Ready
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProperties();
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>
